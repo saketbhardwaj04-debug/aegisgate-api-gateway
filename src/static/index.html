@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisGate | Distributed API Gateway & Threat Shield</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>🛡️ AegisGate</h1>
+      <span class="badge">Distributed Gateway & L7 Threat Shield</span>
+    </div>
+    <div class="status-indicator">
+      <div class="dot-pulse"></div>
+      <span>Proxy Active • Rate Limiter & Threat Shield Armed</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="title">Total Proxied Requests</span>
+        <span class="value" id="statTotal">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Threats Intercepted</span>
+        <span class="value" id="statBlocked" style="color: var(--accent-red);">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Rate Limits Enforced (429)</span>
+        <span class="value" id="statRateLimited" style="color: var(--accent-amber);">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Avg Gateway Latency</span>
+        <span class="value" id="statLatency" style="color: var(--accent-green);">0 ms</span>
+      </div>
+    </div>
+
+    <!-- Layout Split -->
+    <div class="layout-split">
+      <!-- Left Column: Attack Sandbox & Configuration -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <!-- Interactive Gateway Sandbox -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🧪 Interactive Gateway Sandbox</h2>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">
+            Test how the gateway routes traffic, enforces token-bucket rate limits, and intercepts malicious attacks:
+          </p>
+          <div class="form-group">
+            <label>Test Scenario</label>
+            <select id="testTypeSelect">
+              <option value="normal">Normal Request (200 OK via Reverse Proxy)</option>
+              <option value="burst">Burst Stress Test (Fire 15 Req to Trigger 429 Rate Limit)</option>
+              <option value="sqli">SQL Injection Attack (Test Threat Shield 403 Block)</option>
+              <option value="xss">Cross-Site Scripting XSS (Test Script Injection 403)</option>
+              <option value="bot">Vulnerability Scanner Bot (Test Malicious User-Agent)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>API Key (Tier Quota)</label>
+            <select id="testApiKeySelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Target Route</label>
+            <input type="text" id="testPathInput" value="/api/v1/users">
+          </div>
+          <button id="sendTestBtn">Fire Request via Gateway</button>
+          
+          <label style="margin-top: 0.5rem;">Gateway Response Console</label>
+          <pre id="testConsoleLog" style="min-height: 110px; max-height: 200px;">Ready. Select a test scenario and fire request.</pre>
+        </div>
+
+        <!-- API Key Manager -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🔑 API Key Quota Manager</h2>
+          </div>
+          <div id="keysList"></div>
+          <form id="keyForm" style="display: flex; flex-direction: column; gap: 0.6rem; border-top: 1px solid var(--border-color); padding-top: 0.8rem;">
+            <div class="form-group">
+              <label>Consumer / Application Name</label>
+              <input type="text" id="keyNameInput" placeholder="Mobile App / Partner API" required>
+            </div>
+            <div class="form-group">
+              <label>Rate Tier</label>
+              <select id="keyTierSelect">
+                <option value="FREE">FREE Tier (2 req/s, Burst: 5)</option>
+                <option value="PRO">PRO Tier (20 req/s, Burst: 50)</option>
+                <option value="ENTERPRISE">ENTERPRISE Tier (100 req/s, Burst: 200)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-secondary">Generate API Key</button>
+          </form>
+        </div>
+
+        <!-- Upstream Routes & Quarantine -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🔗 Active Reverse Proxy Routes</h2>
+          </div>
+          <div id="routesList"></div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: 0.8rem; margin-top: 0.4rem;">
+            <label>IP Quarantine Shield (DDoS / Anomaly)</label>
+            <div id="quarantineContainer" style="margin-top: 0.3rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Threat Log -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>🛡️ Real-Time Threat Shield Interception Log</h2>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+          Every intercepted attack is inspected at Layer 7 and recorded in the security audit database:
+        </p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Client IP</th>
+                <th>Vector</th>
+                <th>Target Endpoint</th>
+                <th>Threat Details</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="threatsTableBody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading threats log...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

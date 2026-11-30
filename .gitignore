@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Local SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+paypulse.*
+data/
+
+# Environment and IDE
+.env
+.vscode/
+.idea/
+*.swp
+
+# Testing
+.pytest_cache/
+.coverage

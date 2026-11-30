@@ -1,0 +1,5 @@
+# AegisGate Core Engine runs on Python 3.10+ standard libraries with zero mandatory dependencies.
+# Optional development and load-testing dependencies:
+pytest>=7.0.0
+pytest-cov>=4.0.0
+requests>=2.28.0
